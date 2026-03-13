@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["@open-cambio/shared"],
   // Permitir que el SW se sirva con los headers correctos
   headers: async () => [
     {

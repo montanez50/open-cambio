@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { RateEntry } from "@/types";
+import { RateEntry } from "../types";
 
 interface CurrencyState {
     baseAmount: number;

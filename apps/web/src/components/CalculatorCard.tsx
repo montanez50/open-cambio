@@ -1,9 +1,8 @@
 "use client";
 
-import { useCurrencyStore } from "@/store/useCurrencyStore";
+import { useCurrencyStore, RateEntry } from "@open-cambio/shared";
 import { Plus, Copy, Check } from "lucide-react";
 import { useEffect, useState, useCallback, useMemo } from "react";
-import { RateEntry } from "@/types";
 import CustomRateModal from "./CustomRateModal";
 
 interface CalculatorCardProps {

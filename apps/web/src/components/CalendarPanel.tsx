@@ -1,17 +1,8 @@
 "use client";
 
-import { useCurrencyStore } from "@/store/useCurrencyStore";
+import { useCurrencyStore, RateEntry, DailyEntry, DailyRates } from "@open-cambio/shared";
 import { CalendarDays, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState, useCallback } from "react";
-import { RateEntry } from "@/types";
-
-interface DailyEntry {
-    usd: number;
-    eur: number;
-    usdt: number;
-    date: string;
-}
-type DailyRates = Record<string, DailyEntry>;
 
 export default function CalendarPanel() {
     const { historicalDate, setHistoricalRates } = useCurrencyStore();

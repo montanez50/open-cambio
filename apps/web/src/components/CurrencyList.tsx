@@ -1,4 +1,4 @@
-import { RateEntry } from "@/types";
+import { RateEntry } from "@open-cambio/shared";
 import CurrencyCard from "./CurrencyCard";
 
 interface CurrencyListProps {

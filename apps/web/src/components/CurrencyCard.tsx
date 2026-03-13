@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrencyStore } from "@/store/useCurrencyStore";
+import { useCurrencyStore } from "@open-cambio/shared";
 import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { useEffect, useState } from "react";
 
