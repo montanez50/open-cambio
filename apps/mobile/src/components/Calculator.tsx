@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
+  Clipboard,
 } from "react-native";
 import { useCurrencyStore, RateEntry } from "@open-cambio/shared";
 import { useTheme } from "./ThemeProvider";
@@ -42,6 +43,7 @@ export default function Calculator({ rates: initialRates }: CalculatorProps) {
   const [rawBs, setRawBs] = useState("0.00");
   const [allRates, setAllRates] = useState<RateEntry[]>(initialRates);
   const [showCustomModal, setShowCustomModal] = useState(false);
+  const [copiedField, setCopiedField] = useState<"top" | "bs" | null>(null);
 
   useEffect(() => {
     if (historicalRates) setAllRates(historicalRates);
@@ -109,6 +111,13 @@ export default function Calculator({ rates: initialRates }: CalculatorProps) {
     },
     [activeRate, setBaseAmount, setBsAmount]
   );
+
+  const handleCopy = useCallback((field: "top" | "bs") => {
+    const value = field === "top" ? rawUsd : rawBs;
+    Clipboard.setString(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 1500);
+  }, [rawUsd, rawBs]);
 
   const handleSaveCustomRate = useCallback(
     (name: string, rate: number) => {
@@ -196,6 +205,13 @@ export default function Calculator({ rates: initialRates }: CalculatorProps) {
               placeholderTextColor="rgba(0,0,0,0.3)"
               selectTextOnFocus
             />
+            <TouchableOpacity
+              onPress={() => handleCopy("top")}
+              style={styles.copyBtn}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.copyIcon}>{copiedField === "top" ? "✓" : "⧉"}</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -220,6 +236,13 @@ export default function Calculator({ rates: initialRates }: CalculatorProps) {
               placeholderTextColor="rgba(0,0,0,0.3)"
               selectTextOnFocus
             />
+            <TouchableOpacity
+              onPress={() => handleCopy("bs")}
+              style={styles.copyBtn}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.copyIcon}>{copiedField === "bs" ? "✓" : "⧉"}</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
@@ -285,6 +308,19 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#111111",
     padding: 0,
+  },
+  copyBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: "rgba(0,0,0,0.08)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  copyIcon: {
+    fontSize: 14,
+    color: "rgba(0,0,0,0.55)",
+    fontWeight: "700",
   },
   rateLabel: {
     textAlign: "center",

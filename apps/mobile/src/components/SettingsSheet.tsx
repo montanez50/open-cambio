@@ -3,11 +3,12 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Modal,
   StyleSheet,
   Switch,
 } from "react-native";
+import { Feather } from "@expo/vector-icons";
 import { useTheme } from "./ThemeProvider";
+import DraggableSheet from "./DraggableSheet";
 
 export default function SettingsSheet() {
   const { mode, toggleMode, colorKey, setColorKey, presets, colors, isDark, surface, onSurface } = useTheme();
@@ -15,31 +16,25 @@ export default function SettingsSheet() {
 
   return (
     <>
-      {/* FAB trigger */}
+      {/* FAB */}
       <TouchableOpacity
         onPress={() => setOpen(true)}
         style={[styles.fab, { backgroundColor: surface, borderColor: isDark ? "#333" : "#E0E0E0" }]}
       >
-        <Text style={{ fontSize: 20 }}>🎨</Text>
+        <Feather name="droplet" size={20} color={onSurface} />
       </TouchableOpacity>
 
-      <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
-        <TouchableOpacity
-          style={styles.backdrop}
-          activeOpacity={1}
-          onPress={() => setOpen(false)}
-        />
-        <View style={[styles.sheet, { backgroundColor: surface }]}>
-          {/* Handle */}
-          <View style={styles.handleRow}>
-            <View style={[styles.handle, { backgroundColor: onSurface + "33" }]} />
-          </View>
-
+      <DraggableSheet visible={open} onClose={() => setOpen(false)}>
+        <View style={styles.content}>
           <Text style={[styles.title, { color: onSurface }]}>Opciones</Text>
 
           {/* Dark mode toggle */}
           <View style={styles.row}>
-            <Text style={{ fontSize: 18 }}>{isDark ? "🌙" : "☀️"}</Text>
+            <Feather
+              name={isDark ? "moon" : "sun"}
+              size={18}
+              color={onSurface + "BB"}
+            />
             <Text style={[styles.rowLabel, { color: onSurface }]}>
               {isDark ? "Modo oscuro" : "Modo claro"}
             </Text>
@@ -73,7 +68,7 @@ export default function SettingsSheet() {
             ))}
           </View>
         </View>
-      </Modal>
+      </DraggableSheet>
     </>
   );
 }
@@ -81,38 +76,22 @@ export default function SettingsSheet() {
 const styles = StyleSheet.create({
   fab: {
     position: "absolute",
-    bottom: 24,
+    bottom: 30,
     right: 20,
     width: 48,
     height: 48,
     borderRadius: 24,
     justifyContent: "center",
     alignItems: "center",
-    elevation: 4,
+    elevation: 6,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    borderWidth: 1,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
   },
-  backdrop: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-  },
-  sheet: {
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    padding: 24,
+  content: {
+    paddingHorizontal: 24,
     paddingBottom: 40,
-  },
-  handleRow: {
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  handle: {
-    width: 40,
-    height: 4,
-    borderRadius: 2,
   },
   title: {
     fontSize: 18,
